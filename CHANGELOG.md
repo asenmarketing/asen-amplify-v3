@@ -3,6 +3,10 @@
 Versions follow semver. A **major** bump means a child theme may need changes: renamed or removed blocks, field names,
 template parts, SCSS variables / mixins, CSS custom properties, or filters. Note the migration under the version.
 
+## 3.9.1 — 2026-12-29
+
+- **Fixed: the select caret 404'd on child-theme sites.** `_forms.scss` pointed at `../images/select-caret-down.svg`, which resolves into the child theme once the CSS compiles into the child's `css/`. The caret is an inline data URI now, and `images/select-caret-down.svg` is removed; a child that referenced that file directly needs its own copy.
+
 ## 3.9.0 — 2026-11-24
 
 Specificity cleanup and tokenized page-template styles. The blog, footer, search, contact and CPT single templates look slightly different after this update; check them on each site.
